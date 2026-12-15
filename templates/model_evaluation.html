@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Evaluation - Medical Image Classifier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 20px;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6c757d;
+        }
+        .visualization-card {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .visualization-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .no-data-card {
+            background-color: #f9f9f9;
+            border: 2px dashed #ccc;
+            padding: 40px;
+            text-align: center;
+            color: #888;
+            border-radius: 10px;
+        }
+        .model-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .model-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .model-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: #4e73df;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <h1 class="text-center mb-4">Model Evaluation Metrics</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Model Evaluation</li>
+            </ol>
+        </nav>
+        
+        <div class="alert alert-info" role="alert" style="background-color: #e8f4ff; border: 2px solid #0d6efd; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <h4 class="alert-heading fw-bold text-primary"><i class="fas fa-chart-bar me-2"></i>Evaluation Information</h4>
+            <p class="fw-bold">This page displays evaluation metrics for trained models, including confusion matrices and training history.</p>
+            <hr>
+            <p class="mb-0 fw-bold">If no visualizations are shown, models have not been trained yet.</p>
+        </div>
+        
+        {% if not visualizations or not has_evaluation_data %}
+        <div class="no-data-card mt-4">
+            <i class="fas fa-chart-line" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+            <h3>No Evaluation Data Available</h3>
+            <p class="mb-0">Train your models first to generate evaluation metrics and visualizations.</p>
+            <a href="/train" class="btn btn-primary mt-3">Go to Training Page</a>
+        </div>
+        {% else %}
+            <!-- Tuberculosis Model Evaluation -->
+            {% if visualizations.get('tuberculosis', {}).get('confusion_matrix') %}
+            <div class="model-section">
+                <div class="model-title">
+                    <div class="model-icon">
+                        <i class="fas fa-lungs"></i>
+                    </div>
+                    <h2>Tuberculosis Model Evaluation</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="visualization-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-th me-2"></i>Confusion Matrix</h5>
+                            </div>
+                            <div class="card-body">
+                                <img src="/visualizations/{{ visualizations['tuberculosis']['confusion_matrix'] }}" alt="Tuberculosis Confusion Matrix" class="visualization-img">
+                                <p class="text-muted mt-2">Confusion matrix showing true vs predicted classes for tuberculosis detection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="visualization-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Training History</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if visualizations['tuberculosis']['training_history'] %}
+                                <img src="/visualizations/{{ visualizations['tuberculosis']['training_history'] }}" alt="Tuberculosis Training History" class="visualization-img">
+                                <p class="text-muted mt-2">Training and validation accuracy/loss over epochs</p>
+                                {% else %}
+                                <div class="alert alert-warning">No training history available</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% if visualizations['tuberculosis']['classification_report'] %}
+                <div class="visualization-card mt-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Classification Report</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre class="bg-light p-3 rounded" id="tb-report">Loading...</pre>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <!-- Brain Tumor Model Evaluation -->
+            {% if visualizations.get('brain_tumor', {}).get('confusion_matrix') %}
+            <div class="model-section">
+                <div class="model-title">
+                    <div class="model-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h2>Brain Tumor Model Evaluation</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="visualization-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-th me-2"></i>Confusion Matrix</h5>
+                            </div>
+                            <div class="card-body">
+                                <img src="/visualizations/{{ visualizations['brain_tumor']['confusion_matrix'] }}" alt="Brain Tumor Confusion Matrix" class="visualization-img">
+                                <p class="text-muted mt-2">Confusion matrix showing true vs predicted classes for brain tumor detection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="visualization-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Training History</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if visualizations['brain_tumor']['training_history'] %}
+                                <img src="/visualizations/{{ visualizations['brain_tumor']['training_history'] }}" alt="Brain Tumor Training History" class="visualization-img">
+                                <p class="text-muted mt-2">Training and validation accuracy/loss over epochs</p>
+                                {% else %}
+                                <div class="alert alert-warning">No training history available</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% if visualizations['brain_tumor']['classification_report'] %}
+                <div class="visualization-card mt-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Classification Report</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre class="bg-light p-3 rounded" id="brain-report">Loading...</pre>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <!-- Fracture Model Evaluation -->
+            {% if visualizations.get('fracture', {}).get('confusion_matrix') %}
+            <div class="model-section">
+                <div class="model-title">
+                    <div class="model-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h2>Fracture Model Evaluation</h2>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="visualization-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-th me-2"></i>Confusion Matrix</h5>
+                            </div>
+                            <div class="card-body">
+                                <img src="/visualizations/{{ visualizations['fracture']['confusion_matrix'] }}" alt="Fracture Confusion Matrix" class="visualization-img">
+                                <p class="text-muted mt-2">Confusion matrix showing true vs predicted classes for fracture detection</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="visualization-card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Training History</h5>
+                            </div>
+                            <div class="card-body">
+                                {% if visualizations['fracture']['training_history'] %}
+                                <img src="/visualizations/{{ visualizations['fracture']['training_history'] }}" alt="Fracture Training History" class="visualization-img">
+                                <p class="text-muted mt-2">Training and validation accuracy/loss over epochs</p>
+                                {% else %}
+                                <div class="alert alert-warning">No training history available</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% if visualizations['fracture']['classification_report'] %}
+                <div class="visualization-card mt-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Classification Report</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre class="bg-light p-3 rounded" id="fracture-report">Loading...</pre>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% endif %}
+        
+        <div class="alert alert-danger mt-4" style="background-color: #ffe8e8; border: 2px solid #dc3545; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <h5 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Medical Disclaimer</h5>
+            <p class="fw-bold mb-0">This application and its evaluation metrics are intended for educational and research purposes only. They should not be used for clinical diagnosis. Always consult qualified healthcare professionals.</p>
+        </div>
+        
+        <div class="footer">
+            <p>Medical Image Classification | For Educational Purposes Only</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load classification reports
+            {% if visualizations.get('tuberculosis', {}).get('classification_report') %}
+            fetch('/visualizations/{{ visualizations["tuberculosis"]["classification_report"] }}')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('tb-report').textContent = data;
+                });
+            {% endif %}
+            
+            {% if visualizations.get('brain_tumor', {}).get('classification_report') %}
+            fetch('/visualizations/{{ visualizations["brain_tumor"]["classification_report"] }}')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('brain-report').textContent = data;
+                });
+            {% endif %}
+            
+            {% if visualizations.get('fracture', {}).get('classification_report') %}
+            fetch('/visualizations/{{ visualizations["fracture"]["classification_report"] }}')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('fracture-report').textContent = data;
+                });
+            {% endif %}
+        });
+    </script>
+</body>
+</html> 

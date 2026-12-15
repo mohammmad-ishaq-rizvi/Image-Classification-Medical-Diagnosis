@@ -1,0 +1,160 @@
+z<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Medical Image Classifier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 20px;
+        }
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6c757d;
+        }
+        .feature-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <h1 class="text-center mb-4">About This Application</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">About</li>
+            </ol>
+        </nav>
+        
+        <div class="row g-4 py-4">
+            <div class="col-md-12">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title">Medical Image Classification System</h2>
+                        <p class="card-text">
+                            This application uses deep learning to analyze medical images and detect three types of conditions:
+                            tuberculosis from chest X-rays, brain tumors from MRI scans, and fractures from bone X-rays.
+                        </p>
+                        <p class="card-text">
+                            Our system is built on state-of-the-art convolutional neural networks trained on medical imaging datasets
+                            to provide rapid and accurate analysis of uploaded images.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4 py-2">
+            <h3 class="text-center mb-4">Detection Capabilities</h3>
+            
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-primary bg-gradient text-white mx-auto mb-3 d-flex align-items-center justify-content-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-lungs" viewBox="0 0 16 16">
+                                <path d="M8.5 1.5a.5.5 0 1 0-1 0v5.243L7 7.1V4.72C7 3.77 6.23 3 5.28 3c-.764 0-1.52.37-1.964.93-.43.56-.506 1.27-.506 1.848 0 .757.1 1.56.26 2.31.166.75.38 1.477.637 2.148.257.67.53 1.27.81 1.793.66 1.24 1.36 2.24 1.555 2.258.2.018.926-1.004 1.62-2.25.225-.4.433-.82.583-1.228.154-.407.262-.82.3-1.202.039-.382.014-.722-.066-.984-.07-.254-.2-.461-.39-.6-.185-.138-.432-.21-.69-.21-.257 0-.504.072-.69.21-.19.139-.32.346-.39.6-.08.262-.105.602-.066.984.038.382.146.795.3 1.202.15.408.358.827.583 1.228.694 1.246 1.42 2.268 1.62 2.25.195-.018.895-1.018 1.555-2.258.28-.524.553-1.123.81-1.793.257-.671.47-1.398.637-2.148.16-.75.26-1.553.26-2.31 0-.578-.076-1.288-.506-1.848C13.24 3.37 12.485 3 11.72 3 10.77 3 10 3.77 10 4.72V7.1l-.5-.357V1.5Z"/>
+                                <path d="M4.343 8.243c-.159-.52-.325-1.13-.428-1.795-.1-.665-.167-1.4-.167-2.068 0-.467.064-.917.298-1.254.23-.338.592-.536.997-.536.784 0 1.117.586 1.117 1.235V4.72c0 .135-.05.256-.128.344-.079.09-.191.144-.308.144-.117 0-.23-.055-.308-.144-.079-.088-.128-.21-.128-.344v-.933c0-.135-.052-.254-.128-.34-.079-.086-.19-.139-.307-.139-.117 0-.23.053-.308.14-.08.085-.128.204-.128.339 0 .592.067 1.267.157 1.884.091.62.242 1.17.393 1.652.151.482.322.905.49 1.253.169.348.329.622.428.752.099.13.057.232-.114.232s-.422-.19-.679-.483c-.255-.293-.52-.657-.78-1.085-.26-.428-.513-.922-.742-1.457-.23-.534-.422-1.105-.5-1.697-.077-.591-.047-1.197.11-1.718.158-.521.463-.957.884-1.22.42-.265.932-.346 1.422-.28.49.067.949.29 1.204.678.254.388.32.913.195 1.374-.127.46-.361.863-.598 1.158-.237.295-.47.483-.679.483-.21 0-.252-.101-.114-.232.039-.038.085-.097.135-.175.05-.079.105-.18.16-.307.059-.127.11-.284.15-.474.04-.19.061-.412.05-.65-.012-.239-.046-.47-.116-.671-.069-.202-.176-.366-.33-.481-.155-.115-.37-.17-.595-.17-.224 0-.44.055-.595.17-.155.115-.261.279-.33.481-.07.202-.105.432-.116.671-.012.238.009.46.05.65.039.19.09.347.15.474.055.127.11.228.16.307.05.078.096.137.135.175.137.131.096.232-.114.232s-.422-.19-.679-.483c-.237-.295-.471-.698-.598-1.158-.125-.46-.059-.986.195-1.374.255-.388.714-.611 1.204-.678.49-.067 1.002.015 1.422.28.42.263.726.699.883 1.22.158.521.188 1.127.111 1.718-.077.592-.27 1.163-.5 1.697-.23.535-.482 1.029-.742 1.457-.26.428-.525.792-.78 1.085-.257.293-.522.483-.68.483s-.212-.103-.113-.232c.1-.13.259-.404.428-.752.168-.348.339-.771.49-1.253.151-.482.302-1.032.393-1.652.09-.617.156-1.292.156-1.884 0-.135-.048-.254-.128-.339-.079-.087-.191-.14-.308-.14-.117 0-.23.053-.307.14-.08.085-.128.204-.128.34v.933c0 .134-.05.256-.128.344-.079.09-.191.144-.308.144-.117 0-.23-.055-.308-.144-.08-.088-.128-.21-.128-.345V3.781c0-.65.332-1.234 1.117-1.234.405 0 .766.198.997.536.234.337.298.787.298 1.254 0 .668-.067 1.403-.167 2.068-.103.665-.27 1.275-.429 1.795-.159.52-.328.969-.495 1.313-.167.344-.33.587-.492.708-.162.12-.324.12-.486 0-.162-.12-.325-.364-.492-.708-.167-.344-.336-.793-.495-1.313Z"/>
+                            </svg>
+                        </div>
+                        <h5 class="card-title">Tuberculosis Detection</h5>
+                        <p class="card-text">Analyzes chest X-rays to detect signs of tuberculosis infection in the lungs with high accuracy.</p>
+                        <p class="card-text"><small class="text-muted">Input: Chest X-ray images</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-primary bg-gradient text-white mx-auto mb-3 d-flex align-items-center justify-content-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-activity" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M6 2a.5.5 0 0 1 .47.33L10 12.036l1.53-4.208A.5.5 0 0 1 12 7.5h3.5a.5.5 0 0 1 0 1h-3.15l-1.88 5.17a.5.5 0 0 1-.94 0L6 3.964 4.47 8.171A.5.5 0 0 1 4 8.5H.5a.5.5 0 0 1 0-1h3.15l1.88-5.17A.5.5 0 0 1 6 2Z"/>
+                            </svg>
+                        </div>
+                        <h5 class="card-title">Brain Tumor Detection</h5>
+                        <p class="card-text">Identifies potential brain tumors in MRI scans by analyzing tissue patterns and abnormalities.</p>
+                        <p class="card-text"><small class="text-muted">Input: Brain MRI scan images</small></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon bg-primary bg-gradient text-white mx-auto mb-3 d-flex align-items-center justify-content-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-bandaid" viewBox="0 0 16 16">
+                                <path d="M14.121 1.879a3 3 0 0 0-4.242 0L8.733 3.026l4.261 4.26 1.127-1.165a3 3 0 0 0 0-4.242ZM12.293 8 8.027 3.734 3.738 8.031 8 12.293 12.293 8Zm-5.006 4.994L3.03 8.737 1.879 9.88a3 3 0 0 0 4.241 4.24l1.167-1.126ZM4.969 3.561l.127.127.127-.127a.5.5 0 0 1 .708.708L5.8 4.4l.127.127a.5.5 0 1 1-.708.708L5.09 5.107l-.127.127a.5.5 0 0 1-.708-.708L4.383 4.4l-.127-.127a.5.5 0 1 1 .708-.708ZM6.969 5.561l.127.127.127-.127a.5.5 0 0 1 .708.708L7.8 6.4l.127.127a.5.5 0 1 1-.708.708L7.09 7.107l-.127.127a.5.5 0 0 1-.708-.708L6.383 6.4l-.127-.127a.5.5 0 1 1 .708-.708ZM8.969 7.561l.127.127.127-.127a.5.5 0 0 1 .708.708L9.8 8.4l.127.127a.5.5 0 1 1-.708.708L9.09 9.107l-.127.127a.5.5 0 0 1-.708-.708L8.383 8.4l-.127-.127a.5.5 0 1 1 .708-.708ZM10.969 9.561l.127.127.127-.127a.5.5 0 0 1 .708.708l-.127.127.127.127a.5.5 0 1 1-.708.708l-.127-.127-.127.127a.5.5 0 0 1-.708-.708l.127-.127-.127-.127a.5.5 0 1 1 .708-.708Z"/>
+                            </svg>
+                        </div>
+                        <h5 class="card-title">Fracture Detection</h5>
+                        <p class="card-text">Detects bone fractures in X-ray images by identifying discontinuities and abnormal patterns.</p>
+                        <p class="card-text"><small class="text-muted">Input: Bone X-ray images</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <h3>How It Works</h3>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Technical Details</h5>
+                                <ul>
+                                    <li>Built with TensorFlow and Keras deep learning frameworks</li>
+                                    <li>Uses convolutional neural networks (CNNs) specialized for medical image analysis</li>
+                                    <li>Trained on curated datasets of medical images</li>
+                                    <li>Flask web framework for the application backend</li>
+                                    <li>Responsive web interface using Bootstrap</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Accuracy and Performance</h5>
+                                <ul>
+                                    <li>Models are optimized for both accuracy and speed</li>
+                                    <li>Typical prediction time: &lt;2 seconds per image</li>
+                                    <li>Regular model updates to improve detection capabilities</li>
+                                    <li>Option to train on custom datasets for specific needs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <div class="alert alert-danger" style="background-color: #ffe8e8; border: 2px solid #dc3545; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                    <h4 class="text-danger fw-bold"><i class="fas fa-exclamation-triangle me-2"></i>Medical Disclaimer</h4>
+                    <p class="fw-bold">This application is intended for educational and research purposes only. It is not a substitute for professional medical diagnosis or advice.</p>
+                    <p class="fw-bold">The predictions made by this system should be verified by qualified healthcare professionals. No medical decisions should be made based solely on the output of this application.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Medical Image Classification | For Educational Purposes Only</p>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

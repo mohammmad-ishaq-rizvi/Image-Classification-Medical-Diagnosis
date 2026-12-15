@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+brain_tumor_dataset
+fractured_dataset
+TB_Chest_Database
+tools
+*.pdf
+*.md
+pdf_extracted.txt
+app_fixed.py
+create_placeholder_models.py
+train_models.py

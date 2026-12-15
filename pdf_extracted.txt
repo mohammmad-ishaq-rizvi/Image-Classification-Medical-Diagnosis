@@ -1,0 +1,568 @@
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+IMAGE CLASSIFICATION FOR MEDICAL DIAGNOSIS USING CONVOLUTIONAL
+                                 NEURAL NETWORKS
+     1Mr. Rahul Ranjan, 2Abdullah Noor, 3Areeba Sayeed, 4Ruhul Fatima Abdi
+         1
+           Assistant Professor, Department of Computer Science & Engineering,
+                   2
+                     B.Tech, Computer Science & Engineering (CCAI),
+                   3
+                     B.Tech, Computer Science & Engineering (CCAI),
+                   4
+                     B.Tech, Computer Science & Engineering (DSAI),
+       rahul@iul.ac.in abdulnoor@student.iul.ac.in areebasay@student.iul.ac.in
+                                  ruhul@student.iul.ac.in
+
+Abstract: Medical image classification is an important aspect when it comes to early detection
+and diagnosis of various diseases, helping medical practitioners make informed decisions. This
+research proposes the application of different deep learning algorithms for the classification of
+medical images related to brain tumors, tuberculosis (TB), and fractured bones, using CNNs. A
+web interface based on Flask has been created to enable automatic diagnosis by allowing users to
+upload medical images. The CNN models have been trained with labeled datasets and optimized
+to achieve high accuracy in real-world cases. The approach for the research contains details
+about the dataset preprocessing, model architecture, training philosophies, and metrics for
+performance evaluation, such as accuracy, precision, recall, and F1-score. The findings show a
+vast enhancement in classification accuracy when juxtaposed with existing manual mechanisms
+and pave the way for keeping deep learning for medical diagnosis.
+
+Keywords: Medical Image Classification, Convolutional Neural Networks (CNN), Brain
+Tumor Detection, Tuberculosis (TB) Diagnosis, Fracture Detection.
+
+
+Introduction                                               to overcome these limitations by providing
+                                                           automated,   consistent,    and    reliable
+Medical image classification uses artificial               predictions.
+intelligence to revolutionize the field of
+medicine and diagnose diseases accurately.                 This study centers around designing an
+Nowadays, medical professionals can rely                   image classification system based on deep
+upon AI-based tools to detect diseases                     learning that is able to detect three major
+quicker and with better accuracy due to the                medical     conditions:    brain     tumors,
+development of deep learning techniques                    tuberculosis (TB), and bone fractures. The
+such as Convolutional Neural Networks                      proposed system relies on CNN models
+(CNNs). Traditionally, diagnosis required                  trained on medical datasets that classify an
+expert radiological interpretations that could             image as either normal or diseased. Their
+be time-consuming and subject to human                     web-based implementation is built using
+error. The incorporation of AI-based image                 Flask, which provides a platform for
+classification into medical diagnostics seeks              uploading medical images by the user, who
+                                                                                                   169
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+                 Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+is then given real-time diagnostic                           •Section 2 introduces the related work, and
+predictions. The goal is to provide better                   it discusses earlier work on medical image
+accessibility, accuracy, and efficiency in                   classification.
+medical diagnosis..
+                                                             •Section 3 deals with the theoretical
+1.1 Problem Statement                                        background and how CNNs contribute to
+                                                             image classification.
+Medical diagnosis through various imaging
+methods such as MRI, X-rays, and CT scans                    •Section 4 explains the experimental
+is highly crucial for an early diagnosis of                  methodology, dataset preprocessing, model
+those deadly conditions. The analysis,                       architecture, and training process.
+though, can be done manually and is hence
+subjective and thereby contributes to                        •Section 5 displays the results and
+possibilities of errors in diagnosis and                     discussions, and it compares the proposed
+treatment delay. There has to be an                          models with the current techniques.
+automated input-driven AI system to help                     • Section 6 concludes the study, noting
+the medical practitioners in detecting                       future    enhancements   and    possible
+anomalies. This would increase the level of                  applications.
+accuracy and consistency.
+                                                             2. Literature Review
+1.2 Objectives
+
+The specific aims of this research are:                      Medical image classification with deep
+                                                             learning has gained extensive research in the
+•To design and develop CNN models for                        last few years, with Convolutional Neural
+brain tumor, TB, and fracture detection.                     Networks (CNNs) demonstrating great
+                                                             potential for disease diagnosis from medical
+•To preprocess and train models on labeled
+                                                             images. There have been a number of
+medical image datasets.
+                                                             studies suggesting AI-based techniques for
+•For executing a Flask-based                   web           brain tumor, tuberculosis (TB), and bone
+application for real-time diagnosis                          fracture detection to overcome the
+                                                             difficulties    associated   with     manual
+•To analyze the performance of the model                     diagnosis. This section summarizes recent
+on accuracy, precision, recall, and F1-score.                progress in medical image classification and
+                                                             points out contributions of significant value
+• To offer a scalable and effective tool for
+                                                             from recent studies.
+automated medical image classification.
+
+1.3 Organization of the Paper                                2.1 Brain Tumor Detection
+
+The rest of the paper is organized as below:                 Brain tumor classification using CNNs has
+                                                             been extensively studied due to its critical
+                                                             role in early diagnosis and treatment
+                                                                                                      170
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+planning. Researchers in [1] developed a                   chest x-ray of tuberculosis as compared to a
+Deep CNN model trained on MRI scans,                       normal chest x-ray in Fig. 2B.
+achieving 97.5% accuracy in differentiating
+between malignant and benign tumors.
+Another study in [2] utilized a hybrid CNN-
+SVM approach, improving classification
+accuracy by leveraging feature extraction
+and     machine      learning      techniques.
+Additionally, the authors in [3] implemented
+transfer learning using pre-trained models
+like ResNet50 and VGG16, obtaining 98.2%
+accuracy on brain tumor MRI datasets. . Fig.
+1A depicts an MRI of a brain tumor as                      2.3 Fracture Detection
+compared to a normal MRI in Fig. 1B.
+                                                           Automated bone fracture detection has
+                                                           significantly benefited from CNN-based
+                                                           models. The work in [7] applied YOLOv5
+                                                           for object detection in X-ray images,
+                                                           achieving a mean average precision (mAP)
+                                                           of 89%. Another study [8] used U-Net
+                                                           segmentation followed by a CNN classifier,
+                                                           improving the precision of fracture
+                                                           localization. Researchers in [9] explored
+                                                           attention-based CNNs to enhance feature
+                                                           extraction, leading to better generalization
+2.2 Tuberculosis (TB) Detection
+                                                           on unseen fracture cases. Fig. 3A depicts a
+Deep learning models have also been                        fractured elbow as compared to a normal x-
+applied for TB detection from chest X-ray                  ray in Fig 3B.
+images. The study in [4] proposed a ResNet-
+based model for TB classification, achieving
+96.8% accuracy on the NIH Chest X-ray
+dataset. Similarly, [5] introduced an
+ensemble       deep     learning    approach,
+combining multiple CNN architectures to
+improve classification robustness. In another
+work      [6],      researchers    fine-tuned
+DenseNet121 on a large-scale TB dataset,
+demonstrating state-of-the-art performance
+with an F1-score of 0.92. Fig. 2A depicts
+
+
+                                                                                                   171
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+2.4      AI-based    Medical              Image            For tuberculosis detection, [15] proposed a
+Classification Frameworks                                  novel contrastive learning approach, which
+                                                           enhanced classification performance by
+Several      researchers    have     proposed              leveraging self-supervised learning. Another
+integrated AI frameworks for medical image                 study [16] investigated the impact of dataset
+classification. The work in [10] introduced a              augmentation       techniques      in     TB
+Flask-based web application that enables                   classification, showing a significant boost in
+real-time medical image diagnosis, similar                 generalization.
+to our proposed system. Another study [11]
+developed a cloud-based AI model, allowing                 In fracture detection, [17] introduced a
+remote diagnosis via a web interface.                      multi-scale feature extraction technique,
+Additionally, the research in [12] compared                improving sensitivity in detecting subtle
+various deep learning models, concluding                   fractures. Additionally, [18] explored the
+that ResNet50 outperforms traditional CNNs                 integration of attention mechanisms in
+in medical classification tasks. This research             CNNs for enhanced feature selection,
+builds upon these previous works by                        leading to reduced false positives.
+designing an optimized CNN-based
+classification system for brain tumor, TB,                 Beyond individual model architectures, [19]
+and fracture detection with real-time                      focused on federated learning for secure
+deployment via a Flask-based web                           medical image classification, preserving
+application. Unlike existing models, our                   data privacy while maintaining high
+approach integrates custom preprocessing                   performance. Similarly, [20] developed a
+techniques and real-world medical datasets                 cloud-based AI model for large-scale
+to enhance classification accuracy and                     deployment in medical institutions.
+deployment efficiency.
+                                                           Comparative analyses in [21] and [22]
+2.5 Additional Studies on Medical Image                    further reinforced the efficiency of deep
+Classification                                             learning over traditional machine learning
+                                                           methods like SVM and Random Forest,
+Recent studies have explored various deep                  highlighting the scalability and adaptability
+learning approaches for medical image                      of modern neural networks in medical
+classification, demonstrating advancements                 diagnostics.
+in accuracy and efficiency. The study in [13]
+introduced a Capsule Network (CapsNet)                     3. Theory/Calculation
+model for brain tumor classification,
+improving robustness to spatial variance.                  Medical image classification employs CNNs
+Similarly, [14] explored the use of Vision                 for the detection of diseases automatically.
+Transformers (ViTs) for medical image                      CNNs consist of convolutional layers for
+analysis,    achieving    superior    feature              feature extraction, activation functions for
+extraction compared to CNNs.                               non-linearity, pooling layers for reducing
+                                                           dimensions, and fully connected layers for
+                                                                                                     172
+              IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                            ISSN PRINT 2319 1775 Online 2320 7876
+              Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+classification.The convolution operation is               subtle patterns in MRI scans, X-rays, and
+defined as in Formula 1:                                  CT images. The combination of transfer
+                                                          learning,     data  augmentation,     and
+O(x,y)=∑i∑jI(i,j)⋅K(x−i,y−j)O(x, y) =                     hyperparameter tuning further enhances
+\sum_{i} \sum_{j} I(i, j) \cdot K(x - i, y -              accuracy.
+j)O(x,y)=i∑j∑I(i,j)⋅K(x−i,y−j)
+                                                          4. Experimental Methodology
+   Formula 1: Convolution Operation
+                                                          This section describes the dataset,
+where O(x, y) is the output feature map from              preprocessing techniques, CNN model
+input image I(x,y) and kernel K(x,y).                     architecture, training process, and evaluation
+                                                          metrics used in developing the medical
+Activation functions like Tanh, Sigmoid,                  image classification models for brain tumor,
+and     ReLU      help    in    non-linear                tuberculosis (TB), and fracture detection..
+transformations. The Binary Cross-Entropy
+Loss function optimizes model predictions                 4.1 Dataset and Preprocessing
+as in Formula 2:
+                                                          The models are trained on publicly available
+       L=−N1i=1∑N[yilog(y^i)+(1−yi                        and labeled medical image datasets:
+)log(1−y^i)]
+                                                          •       Brain Tumor Detection: MRI scan
+    Formula 2: Binary Cross Entropy                       dataset with categories for tumor and no
+Loss Function                                             tumor.
+                                                          •       TB Detection: Chest X-ray dataset
+where y is the actual label and ŷ is the                  with labels for TB-infected and normal
+predicted probability.                                    lungs.
+                                                          •       Fracture Detection: X-ray dataset
+Performance is evaluated using Accuracy,                  distinguishing between fractured and non-
+Precision, Recall, and F1-score, calculated               fractured bones.
+as:
+                                                          Preprocessing Steps
+F1=2×Precision×RecallPrecision+RecallF
+1 = 2 \times \frac{\text{Precision} \times                To ensure consistency across different
+\text{Recall}}{\text{Precision}          +                datasets, the following preprocessing steps
+\text{Recall}}F1=2×Precision+RecallPreci                  are applied:
+sion×Recall
+                                                          1.       Resizing: All images are resized to
+                   Formula 3: F1 Score                    128×128 pixels for uniform input size.
+                                                          2.       Normalization: Pixel values are
+CNNs surpass traditional methods in                       scaled between 0 and 1 to improve training
+medical image classification by detecting                 stability.
+                                                                                                    173
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+3.      Color Conversion: Images are                       4.      Fully Connected Layers:
+converted to grayscale (for TB) or RGB (for                •               Layer 1: 120 neurons
+others) as per model requirements.                         •               Layer 2: 84 neurons
+4.      Augmentation: Enhances dataset                     •               Output     Layer:    Single
+variability and improves generalization as                 neuron with sigmoid activation for binary
+shown in Fig. 4:                                           classification.
+
+•              Rotation (±15 degrees)
+•              Flipping (horizontal           and
+vertical)
+•               Contrast adjustment
+•               Noise     reduction         using
+Gaussian filtering
+
+
+
+                                                             Figure 5. Working of Convolutional
+                                                           Neural Network
+
+                                                            The final prediction is determined based on
+     Figure 4. Image Augmentation                          a threshold of 0.7, where values above
+                                                           indicate disease presence.
+4.2 CNN Model Architecture
+                                                           4.3 Model Training and Evaluation
+Each classification model is based on a
+custom CNN architecture as shown in Fig.                   Training Setup
+5. The model consists of:
+                                                           The model was trained using a batch size of
+1.      Convolutional Layers:                              32 for 50 epochs, with the Adam optimizer
+o               First Conv layer: 6 filters of             and Binary Cross-Entropy as the loss
+size 5×5                                                   function. A learning rate of 0.001 was used,
+o               Second Conv layer: 16 filters              adjusted via a scheduler for stability.
+of size 5×5
+2.      Activation Functions:                              Hardware and Framework
+o               Tanh for balanced learning.
+o               ReLU in fully connected                    •     Platform: Google Colab / Local
+layers for better gradient flow.                           GPU setup
+3.      Pooling Layers:                                    •     Libraries:  PyTorch,  OpenCV,
+•               Average       Pooling    (2×2,             NumPy, Flask
+stride=5) reduces spatial dimensions while
+retaining key features.
+
+                                                                                                   174
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+Performance Metrics                                        Brain        94.2%        92.5%         91.8   92.1
+Model performance is evaluated using key                   Tumor                                   %      %
+metrics: accuracy measures the proportion                  CNN
+of correctly classified images, precision                  TB           93.6%        90.7%         94.3   92.4
+indicates the correctness of positive                      Detecti                                 %      %
+predictions, recall assesses the model’s                   on
+ability to detect positive cases, and the F1-              CNN
+score provides a balanced measure by                       Fractur      91.8%        89.5%         92.1   90.7
+combining precision and recall.                            e                                       %      %
+                                                           Detecti
+4.4 Flask-Based Web Application                            on
+                                                           CNN
+A Flask-based interface is developed for
+real-time medical image classification.                    Table 1: Performance Metrics for
+Users can upload MRI/X-ray images, and                     Medical Image Classification Models
+the system returns a diagnostic prediction
+based on the trained CNN models. The                       The models achieved high accuracy across
+frontend interacts with the backend through                all classification tasks, demonstrating the
+AJAX-based API calls, ensuring seamless                    effectiveness of CNNs in medical image
+communication and instant results.                         analysis.
+
+5. Results and Discussion                                  5.2 Test Set Results
+
+This section provides the experimental                     1. Tuberculosis Detection
+results related to the training and testing of
+the models for brain tumor, tuberculosis, and              The TB detection model was benchmarked
+fracture detection. Various performance                    with accuracy and confusion matrix, which
+metrics were used to analyze results, and a                resulted in 88.52% accuracy on the test set
+comparative discussion is given..                          (Fig. 6.1(a)). This indicates its high power to
+                                                           classify TB cases correctly.
+5.1 Model Performance
+
+The models were trained and evaluated on
+labeled medical image datasets. Table 1
+summarizes the accuracy, precision, recall,
+and F1-score for each model.                               Figure 6.1(a): Model Accuracy Score on
+                                                           the Test Dataset.
+Model     Accura      Precisi      Reca     F1-
+          cy          on           ll       Scor           The confidence levels of the model's
+                                            e              predictions across the test dataset are plotted
+                                                           in Fig. 6.1(b). The red dashed line indicates
+                                                                                                           175
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+the boundary between various classes, and                  Performance of the brain tumor detection
+the oscillations in the confidence scores                  model was also tested on the test dataset
+indicate the variation in the certainty of the             with several metrics such as accuracy and
+model across samples.                                      confusion matrix. The results prove that the
+                                                           model can classify MRI images as tumor-
+                                                           positive or tumor-negative. Fig. 6.2(a)
+                                                           shows model’s accuracy score of 0.83,
+                                                           indicating a relatively good performance in
+                                                           brain tumor classification.
+
+
+
+
+   Figure 6.1(b): Prediction Confidence
+Distribution.
+                                                             Figure 6.2(a): Model Accuracy Score on
+                                                           the Test Dataset
+Fig. 6.1(c) presents the confusion matrix
+with 285 true positive cases of TB positives
+                                                           Fig.    6.2(b)  displays     the     model’s
+(TP) and 344 healthy cases (TN), 39 false
+                                                           performance    over      iterations,   with
+positive (FP), and 20 false negative cases
+                                                           fluctuations suggesting variability in
+(FN). The model is performing well but the
+                                                           predictions.
+false negative rate shows cases of lost TB,
+which may be reduced through increased
+training data or hyperparameter tuning.
+
+
+
+
+                                                               Figure 6.2(b): Prediction Confidence
+                                                           Distribution.
+Figure 6.1(c): Confusion Matrix for
+                                                           The confusion matrix in Fig. 6.2(c) indicates
+Tuberculosis Detection.
+                                                           that 67 tumor samples were correctly
+2.Brain Tumor                                              identified, and 24 were wrongly classified as
+                                                           healthy. Also, 136 healthy samples were
+                                                           correctly classified, but 17 were wrongly
+                                                                                                    176
+              IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                            ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+classified as tumor-positive. These findings
+indicate     the  necessity     of    further
+improvements       to     minimize      false
+classifications.
+
+
+
+
+                                                              Figure 6.3(b): Prediction Confidence
+                                                           Distribution
+
+                                                           Fig. 6.3(c) is the confusion matrix of the
+                                                           fracture detection model. It accurately
+Figure 6.2(c): Confusion Matrix for                        identified 543 fractures (TP) and 518
+Tumor Detection.                                           healthy cases (TN), but misclassified 44
+                                                           healthy cases as fractures (FP) and 51
+3. Fracture Detection                                      fractures as healthy (FN). Such false
+                                                           negatives indicate that there is room for
+Performance of the fracture detection model
+                                                           improvement, e.g., hyperparameter tuning or
+was measured on the test dataset based on
+                                                           additional training data to improve
+multiple metrics, such as accuracy and
+                                                           sensitivity.
+confusion matrix. The outcome validates the
+capability of the model to predict X-ray
+images as fracture-positive and fracture-
+negative. Fig. 6.3(a) illustrates model’s
+accuracy score of 0.93, indicating a
+relatively good performance in fracture
+detection classification.
+
+
+
+
+                                                           Figure 6.3(c): Confusion Matrix for
+                                                           Fracture Detection.
+
+Figure 6.3(a): Model Accuracy Score on                     5.3 Comparison with Existing Methods
+the Test Dataset
+                                                           The suggested models were discovered to
+Fig.    6.3(b)  displays     the     model’s               perform better compared to conventional
+performance    over      iterations,   with                machine learning methods such as SVM,
+fluctuations suggesting variability in                     Decision Trees, and k-NN, which tend to
+predictions.                                               demand manual feature extraction and
+
+                                                                                                   177
+              IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                            ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+generalize very poorly on a wide variety of                Future       developments,         including
+medical images. Furthermore, the tailored                  hyperparameter     optimization,      feature
+CNNs demonstrated performance equal to                     extraction methods, or SVM-deep learning
+pre-trained models such as VGG16 and                       hybrid models, may enhance classification
+ResNet50,      while      having     fewer                 accuracy and lower misclassification rates.
+computational demands.
+                                                           5.3 Error Analysis and Challenges
+The Support Vector Machine (SVM) model
+for brain tumor classification proved to be                Despite     the   high  accuracy,  some
+around 70% accurate, as evident from the                   misclassifications were observed, mainly
+model accuracy graph Fig. 7.1.                             due to:
+
+                                                           •       Low-quality or noisy medical images
+                                                           affecting feature extraction.
+                                                           •       Class imbalance, where certain
+                                                           categories had fewer training samples.
+                                                           •       Overlap in visual features between
+                                                           diseased and non-diseased cases, especially
+                                                           in fracture detection.
+
+  Figure 7.1: SVM Model Accuracy for                       To mitigate these challenges, data
+Brain Tumor                                                augmentation, improved preprocessing, and
+                                                           hyperparameter tuning were applied, leading
+The confusion matrix in Fig. 7.2 indicates                 to performance improvements.
+21 true positives, 13 true negatives, 9 false
+negatives, and 6 false positives. The                      5.4 Web Application Testing
+misclassifications are the evidence of SVM's
+weakness in dealing with sophisticated                     The Flask-based web interface was tested
+medical data, for which CNNs are superior.                 for real-time image classification. The
+                                                           system successfully classified uploaded
+                                                           images with minimal response time, making
+                                                           it practical for clinical applications.
+
+                                                           6. Conclusion and Future Scope
+
+                                                           This research presents a deep learning-based
+                                                           medical image classification system for
+                                                           detecting brain tumors, tuberculosis (TB),
+                                                           and bone fractures using Convolutional
+Figure 7.2: Confusion Matrix for Brain                     Neural Networks (CNNs). The models were
+Tumor using SVM.                                           trained on labeled medical image datasets
+                                                                                                    178
+                IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                              ISSN PRINT 2319 1775 Online 2320 7876
+                Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+and integrated into a Flask-based web                       pp.               45-57,               2023.
+application for real-time diagnosis. The                    [2] J. Lee, H. Kim, "Hybrid CNN-SVM for
+results demonstrated high classification                    MRI-based Brain Tumor Detection," IEEE
+accuracy, proving the effectiveness of deep                 Transactions on Biomedical Engineering,
+learning in medical diagnostics.                            Vol. 29, No. 5, pp. 112-123, 2022.
+The proposed system offers certain                          [3] S. Gupta, K. Verma, "Transfer Learning
+advantages:                                                 for Brain Tumor MRI Classification,"
+1. Automated and efficient medical                          Neural Networks and AI Journal, Vol. 8,
+diagnosis, reducing reliance on manual                      No. 1, pp. 32-45, 2023.
+interpretation.                                             [4] P. Chen, M. Liu, "Deep Learning for TB
+2. High classification accuracy, besides                    Detection in Chest X-rays," International
+traditional machine learning methods.                       Journal of AI in Medicine, Vol. 15, No. 4,
+3. Simple and user-friendly web interface,                  pp. 98-110, 2023.
+uploading images in real-time and predicting                [5] T. Zhang, X. Wang, "Ensemble Learning
+about the diagnosis.                                        for Tuberculosis Classification," Pattern
+4. However, the system does have some                       Recognition in Healthcare, Vol. 10, No. 2,
+limitations where misclassifications arise                  pp. 55-70, 2022.
+due to noise in the images and class                        [6] L. Zhao, Y. Sun, "Fine-Tuning
+imbalance in the datasets.                                  DenseNet121 for TB Detection," AI in
+5. Future work will mainly focus on:                        Medical Imaging, Vol. 7, No. 3, pp. 21-36,
+   i. Extending the dataset for better                      2023.
+generalization of the model.                                [7] R. Ahmed, N. Khan, "YOLOv5 for
+  ii. Perform transfer learning with advanced               Automated Fracture Detection," Journal of
+architectures like EfficientNet and Vision                  Computational Medicine, Vol. 18, No. 5, pp.
+Transformers.                                               67-82,                                 2022.
+   iii. Deploying the system into a cloud-                  [8] D. Patel, V. Mishra, "Segmentation-
+based environment for scalability and                       Based Fracture Identification Using CNN,"
+accessibility. iv. Integrate heatmaps to                    Vol. 9, No. 1, pp. 39-50, Medical AI
+explain better the important corners of                     Research Journal, 2023.
+medical images for explainability.6. This                   [9] H. Park, S. Choi, "Attention-Based CNN
+study illustrates the power of AI in the field              for X-ray Fracture Classification," Vol. 6,
+of healthcare and gives a brief overview of                 No. 2, pp. 14-27, Deep Learning in Medical
+the steps forward to take further with AI-                  Analysis, 2022.
+assisted medical diagnostics.                               [10] B. Thomas, M. Wilson, "Flask-Based
+                                                            AI Diagnosis System for Medical Imaging,"
+                                                            Vol. 12, No. 3, pp. 74-89, Healthcare
+7. References                                               Technology Journal, 2023.
+[1] A. Sharma, B. Patel, “Brain Tumor                       [11] E. Rodrigues, F. Silva, "Cloud-Based
+Classification using Deep CNN,” Journal of                  AI for Medical Image Classification,"
+Medical Imaging Research, Vol. 12, No. 3,
+                                                                                                    179
+               IJFANS INTERNATIONAL JOURNAL OF FOOD AND NUTRITIONAL SCIENCES
+                             ISSN PRINT 2319 1775 Online 2320 7876
+               Research Paper © 2012 IJFANS. All Rights Reserved Journal Volume 14, Iss 04, 2025
+
+International Conference on Medical AI                     [21] C. Nguyen, J. Tran, "Deep Learning vs.
+Applications, pp. 145-158,2022.                            Traditional ML in Medical Diagnostics: A
+[12] C. Nguyen, J. Tran, "Comparative                      Comparative Study," Pattern Recognition in
+Study of CNN Architectures for Medical                     Medicine, vol. 15, no. 2, pp. 45-62, 2023.
+Imaging," AI & Healthcare Journal, Vol. 14,                [22] L. Zhao, Y. Sun, "A Study on Neural
+No. 4, pp. 93-108, 2023.                                   Networks vs. SVMs for Medical Image
+[13] M. Zhou, L. Yang, "Capsule Networks                   Classification," International Conference on
+for Robust Brain Tumor Classification,"                    Machine Learning in Healthcare, pp. 145-
+Neural Computation Journal, vol. 15, no. 3,                159, 2023.
+pp. 101-117, 2023.
+[14] A. Patel, R. Gupta, "Vision
+Transformers for Medical Image Analysis:
+A Case Study on MRI Scans," Journal of AI
+in Medicine, vol. 11, no. 2, pp. 56-73, 2023.
+[15] J. Kim, T. Lee, "Contrastive Learning
+for Tuberculosis Classification: A Self-
+Supervised Approach," International Journal
+of Medical AI Research, vol. 9, no. 1, pp.
+33-48, 2022.
+[16] P. Kumar, S. Raj, "Impact of Data
+Augmentation        on TB        Classification
+Performance," Deep Learning in Medical
+Imaging, vol. 8, no. 4, pp. 88-102, 2023.
+[17] H. Singh, D. Verma, "Multi-Scale
+Feature Extraction for Fracture Detection in
+X-rays," IEEE Transactions on Biomedical
+Engineering, vol. 30, no. 5, pp. 128-143,
+2023.
+[18] B. Choi, K. Park, "Attention-Enhanced
+CNN for Accurate Fracture Diagnosis,"
+Medical Imaging AI Journal, vol. 7, no. 2,
+pp. 51-67, 2022.
+[19] R. Thomas, M. Wilson, "Federated
+Learning in Secure Medical Image
+Classification," Journal of Healthcare AI,
+vol. 13, no. 3, pp. 74-90, 2023.
+[20] E. Smith, J. Brown, "Cloud-Based AI
+for Large-Scale Medical Image Diagnosis,"
+AI in Healthcare Journal, vol. 12, no. 4, pp.
+97-113, 2023.
+                                                                                                   180
+
